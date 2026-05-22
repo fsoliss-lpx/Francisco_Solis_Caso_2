@@ -1,0 +1,42 @@
+@startuml Caso#2 Gestión de Turnos de Atención
+class Persona {
+    - _nombre    : String
+    - _documento : String
+    --
+    + Persona(nombre: String, documento: String)
+    + nombre    : String
+    + documento : String
+    + __str__() : String
+}
+class Turno {
+    - {static} _contador : int
+    - _numero  : int
+    - _persona : Persona
+    --
+    + Turno(persona: Persona)
+    + numero  : int
+    + persona : Persona
+    + {static} reiniciar_contador() : void
+    + __str__() : String
+}
+class CajaAtencion {
+    - _turnos          : list
+    - _total_atendidos : int
+    --
+    + CajaAtencion()
+    + agregar_persona(persona : Persona) : Turno
+    + atender_siguiente() : Turno
+    + esta_vacia() : boolean
+    + proximo_turno() : Turno
+    + turnos_en_espera() : int
+    + total_atendidos() : int
+}
+
+CajaAtencion o-- "*" Turno : "_turnos\n(agrega y atiende) >"
+
+
+Turno --> "1" Persona : "_persona >"
+
+CajaAtencion ..> Persona : "<<recibe>>"
+CajaAtencion ..> Turno   : "<<crea>>"
+@enduml
